@@ -78,5 +78,15 @@ This produces `dist\MarkItDownHelper.exe` for anyone who prefers a double-clicka
 
 - Both options use the same MarkItDown conversion path.
 - The tool only processes local files you select or pass in.
+- Uploaded `.zip` files are checked against entry-count and uncompressed-size
+  limits before conversion to guard against zip-bomb style uploads.
 
-Last Updated: 2026-08-19
+## Development
+
+```bash
+python -m pip install -r requirements-dev.txt
+ruff check .
+pytest
+```
+
+Last Updated: 2026-09-22

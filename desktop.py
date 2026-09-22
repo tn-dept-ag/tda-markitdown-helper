@@ -93,7 +93,7 @@ class DesktopConverterApp:
         if filename:
             self.set_file(Path(filename))
 
-    def on_drop(self, event) -> None:  # noqa: ANN001
+    def on_drop(self, event) -> None:
         dropped = self.root.tk.splitlist(event.data)
         if dropped:
             self.set_file(Path(dropped[0]))
@@ -115,15 +115,16 @@ class DesktopConverterApp:
             try:
                 markdown = convert_path(self.file_path)
             except Exception as exc:  # noqa: BLE001
-                self.root.after(0, lambda: self._show_error(exc))
+                message = str(exc)
+                self.root.after(0, lambda: self._show_error(message))
                 return
             self.root.after(0, lambda: self._show_markdown(markdown))
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _show_error(self, exc: Exception) -> None:
+    def _show_error(self, message: str) -> None:
         self.status.configure(text="Conversion failed")
-        messagebox.showerror("Conversion failed", str(exc))
+        messagebox.showerror("Conversion failed", message)
 
     def _show_markdown(self, markdown: str) -> None:
         self.text.delete("1.0", tk.END)
