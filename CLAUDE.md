@@ -11,3 +11,17 @@
 - Do not duplicate or override `AGENTS.md` rules here. If a rule belongs for both Codex and Claude, put it in `AGENTS.md`.
 - Claude Code can read, edit, and write files directly. Use `/help` in Claude Code for its documentation.
 - Report Claude Code bugs at https://github.com/anthropics/claude-code/issues.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues in this repo (via `gh`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
